@@ -1,0 +1,201 @@
+{
+  "name": "uk-respiratory-admissions",
+  "title": "England Flu and COVID-19 Hospital Admissions Since 2015",
+  "description": "This winter's flu wave is already the second worst for England's hospitals since records began in 2015: admissions reached 15.7 per 100,000 people in the week of 30 November 2026, behind only the 2022-23 peak of 18.1. Weekly flu hospital and intensive care admission rates and test positivity since 2015, and COVID-19 hospital admissions since 2020, from the UK Health Security Agency. Updated weekly.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "flu hospital admissions England",
+    "UKHSA data dashboard",
+    "influenza admission rate",
+    "COVID-19 hospital admissions",
+    "flu season 2026-27",
+    "NHS winter pressures",
+    "flu ICU admissions",
+    "flu positivity",
+    "England respiratory surveillance",
+    "worst flu season"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0. UKHSA data dashboard: \"All content is available under the Open Government Licence v3.0, except where otherwise stated\".",
+      "path": "https://ukhsa-dashboard.data.gov.uk/about"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UK Health Security Agency, UKHSA data dashboard API (respiratory: Influenza and COVID-19, England)",
+      "path": "https://api.ukhsa-dashboard.data.gov.uk/themes/infectious_disease/sub_themes/respiratory/topics"
+    },
+    {
+      "title": "UKHSA data dashboard",
+      "path": "https://ukhsa-dashboard.data.gov.uk/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 30,
+    "gate": {
+      "resources": {
+        "flu-weekly": {
+          "key": "week_start",
+          "dateField": "week_start",
+          "minRows": 590
+        },
+        "covid-weekly": {
+          "key": "week_start",
+          "dateField": "week_start"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "flu-season-peaks",
+      "path": "data/flu-season-peaks.csv",
+      "title": "Peak weekly flu hospital admission rate by season, England",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Season, July to June."
+          },
+          {
+            "name": "season_start",
+            "type": "year",
+            "description": "Year the season starts."
+          },
+          {
+            "name": "peak_admission_rate_per_100k",
+            "type": "number",
+            "description": "Highest weekly flu hospital admission rate that season, per 100,000 people."
+          },
+          {
+            "name": "peak_week_start",
+            "type": "date",
+            "description": "Monday starting the peak week."
+          },
+          {
+            "name": "complete",
+            "type": "boolean",
+            "description": "False for the season in progress."
+          }
+        ],
+        "primaryKey": [
+          "season"
+        ]
+      }
+    },
+    {
+      "name": "flu-weekly",
+      "path": "data/flu-weekly.csv",
+      "title": "Weekly flu hospital and ICU/HDU admission rates and test positivity, England",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "week_start",
+            "type": "date",
+            "description": "Monday starting the week."
+          },
+          {
+            "name": "season",
+            "type": "string",
+            "description": "Season, July to June."
+          },
+          {
+            "name": "admission_rate_per_100k",
+            "type": "number",
+            "description": "New hospital admissions with confirmed flu per 100,000 people in the week."
+          },
+          {
+            "name": "icu_hdu_admission_rate_per_100k",
+            "type": "number",
+            "description": "New admissions to intensive care or high-dependency units with confirmed flu per 100,000 people in the week."
+          },
+          {
+            "name": "positivity_pct",
+            "type": "number",
+            "description": "Share of flu tests that were positive in the week, percent (from July 2017)."
+          }
+        ],
+        "primaryKey": [
+          "week_start"
+        ]
+      }
+    },
+    {
+      "name": "covid-weekly",
+      "path": "data/covid-weekly.csv",
+      "title": "Weekly COVID-19 hospital admissions, England",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "week_start",
+            "type": "date",
+            "description": "Monday starting the week."
+          },
+          {
+            "name": "admissions",
+            "type": "integer",
+            "description": "Patients admitted to hospital with COVID-19 in the week (sum of UKHSA's daily counts)."
+          },
+          {
+            "name": "complete_week",
+            "type": "boolean",
+            "description": "False for a week with days missing at either end of the series."
+          }
+        ],
+        "primaryKey": [
+          "week_start"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "flu-peaks",
+      "title": "This winter's flu wave is already the second worst for England's hospitals since 2015",
+      "description": "Peak weekly hospital admission rate for flu in each season, per 100,000 people, England, 2015-16 to date (the current season is still under way).",
+      "resourceName": "flu-season-peaks",
+      "specType": "plot",
+      "spec": {
+        "height": 340,
+        "marginLeft": 40,
+        "x": {
+          "label": "Season starting in",
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "domain": [
+            0,
+            20
+          ],
+          "label": "Peak weekly admissions per 100,000"
+        },
+        "marks": [
+          {
+            "type": "barY",
+            "x": "season_start",
+            "y": "peak_admission_rate_per_100k",
+            "fill": "#111827",
+            "tip": true
+          }
+        ]
+      }
+    }
+  ]
+}
