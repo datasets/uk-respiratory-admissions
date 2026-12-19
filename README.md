@@ -2,21 +2,21 @@ How bad is this winter's flu for England's hospitals? This dataset gives the wee
 
 ## What stands out
 
-- **This winter's flu wave is already the second worst since 2015.** Flu hospital admissions reached 15.7 per 100,000 people in the week of 30 November 2026, above the peak of every season except 2022-23 (18.1 per 100,000), and earlier in the winter than most peaks.
-- **Flu seasons have been far worse since the pandemic.** Before 2020, peaks ranged from 2.6 to 7.9 admissions per 100,000 a week; three of the four seasons since 2022 have passed 10.
+- **This winter's flu admission rate is the second highest in the series so far.** Flu hospital admissions reached 15.7 per 100,000 in the week of 30 November 2026 (provisional), above the peak of every season except 2022-23 (18.1) and just above 2024-25 (15.4), and earlier in the winter than most peaks. But this is the first winter in which all acute hospitals report, rather than a sentinel network, and on intensive care admissions, which every hospital has always reported, this winter so far (0.47 per 100,000) is below 2017-18, 2018-19, 2022-23 and 2024-25.
+- **Hospital admission rates have been far higher since the pandemic.** Before 2020, peaks ranged from 2.6 to 7.9 admissions per 100,000 a week; three of the four seasons since 2022 have passed 10. Intensive care peaks have not risen in the same way, which suggests more testing explains part of the rise.
 - **COVID-19 admissions are a small fraction of their peak.** About 1,500 people a week were admitted to hospital with COVID-19 in October 2026, against nearly 26,000 in the week of 4 January 2021.
 
 ## Data
 
 - `data/flu-season-peaks.csv`: the highest weekly flu admission rate in each season since 2015-16.
-- `data/flu-weekly.csv`: weekly flu hospital admissions and intensive care (ICU or HDU) admissions per 100,000 people, and flu test positivity, since July 2015 (positivity from July 2017).
-- `data/covid-weekly.csv`: weekly COVID-19 hospital admissions in England, August 2020 to October 2026.
+- `data/flu-weekly.csv`: weekly flu hospital admissions and intensive care (ICU or HDU) admissions per 100,000 catchment population, and flu test positivity, from the week of 29 June 2015 (positivity from July 2017). The week of 28 December 2015 is missing in the source.
+- `data/covid-weekly.csv`: weekly COVID-19 hospital admissions in England since August 2020.
 
 Weeks start on Monday. Seasons run from July to June.
 
 ## Method and caveats
 
-Flu admission rates come from UKHSA's surveillance of hospitals in England, counting new admissions with laboratory-confirmed flu, scaled to the population. The number of hospitals reporting and the amount of testing have changed over time, and testing rose after the pandemic, which can make recent seasons look worse than older ones relative to the true burden; positivity helps show whether a rise reflects more flu or more testing. Recent weeks can be revised. The COVID-19 series counts patients admitted with COVID-19, not only because of it, and ends in October 2026.
+Flu admission rates come from UKHSA's SARI Watch surveillance, counting new admissions with laboratory-confirmed flu per 100,000 people in the reporting hospitals' catchment areas. Until 2025-26 a sentinel network of hospitals reported general admissions; from 2026-27 all acute trusts report, as a pilot, so this winter is not strictly comparable with earlier ones. Testing also rose after the pandemic, which pushes recent admission rates up; intensive care admissions, which all trusts have always reported, and test positivity are steadier guides. SARI Watch figures are provisional and revised for weeks afterwards (the week of 30 November rose from 14.9 to 15.7 between reports), so the latest weeks and this season's peak are not settled. In the ICU series, the source has two values for 1 January 2018 (0.40 and 0.51); the build keeps 0.51. COVID-19 admissions come from NHS England, are published monthly with a lag of about seven weeks, and count patients admitted with COVID-19, not only because of it.
 
 ## Source and licence
 

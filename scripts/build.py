@@ -13,7 +13,8 @@ def load(metric):
 
 
 def season(day):
-    """Flu seasons here run from the week starting in July to the end of June."""
+    """Flu seasons here run from the week starting in July to the end of June (the
+    series' first week, starting 29 June 2015, is left out of the season peaks)."""
     y = day.year if day.month >= 7 else day.year - 1
     return f"{y}-{(y + 1) % 100:02d}"
 
