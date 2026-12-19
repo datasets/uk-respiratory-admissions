@@ -1,7 +1,7 @@
 {
   "name": "uk-respiratory-admissions",
   "title": "England Flu and COVID-19 Hospital Admissions Since 2015",
-  "description": "England's flu hospital admission rate reached 15.7 per 100,000 a week at the end of November 2026, provisionally the second highest in the series since 2015, behind 2022-23 (18.1), though this winter all acute hospitals report for the first time and intensive care admissions are lower than in several past seasons. Weekly flu hospital and intensive care admission rates and test positivity since 2015, and COVID-19 hospital admissions since 2020, from the UK Health Security Agency. Updated weekly.",
+  "description": "England's flu hospital admission rate reached 15.7 per 100,000 a week at the end of November 2026, provisionally the second highest in the series since 2015, behind 2022-23 (18.1), though this winter reporting was opened to all acute trusts as a pilot and intensive care admissions are lower than in several past seasons. Weekly flu hospital and intensive care admission rates and test positivity since 2015, and COVID-19 hospital admissions since 2020, from the UK Health Security Agency. Updated weekly.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -115,12 +115,12 @@
           {
             "name": "admission_rate_per_100k",
             "type": "number",
-            "description": "New hospital admissions with laboratory-confirmed flu in the week, per 100,000 people in the reporting hospitals' catchment population (a sentinel network until 2025-26; all acute trusts, as a pilot, from 2026-27). Recent weeks are provisional."
+            "description": "New hospital admissions with laboratory-confirmed flu in the week, per 100,000 people in the reporting hospitals' catchment population (a sentinel network until 2025-26; open to all acute trusts as a pilot from 2026-27, with 64 reporting in the week of 30 November 2026). Recent weeks are provisional."
           },
           {
             "name": "icu_hdu_admission_rate_per_100k",
             "type": "number",
-            "description": "New admissions to intensive care or high-dependency units with confirmed flu in the week, per 100,000 catchment population (reporting has been mandatory for all trusts throughout, so the steadier measure over time)."
+            "description": "New admissions to intensive care or high-dependency units with confirmed flu in the week, per 100,000 catchment population (all trusts are required to report, so a steadier measure over time)."
           },
           {
             "name": "positivity_pct",
@@ -168,7 +168,7 @@
     {
       "name": "flu-peaks",
       "title": "England's flu admission rate this winter is the second highest in the series so far",
-      "description": "Peak weekly hospital admission rate for flu in each season, per 100,000 catchment population, England, 2015-16 to date. The last bar is the season so far (provisional), the first with all acute hospitals reporting.",
+      "description": "Peak weekly hospital admission rate for flu in each season, per 100,000 catchment population, England, 2015-16 to date. The last bar is the season so far (provisional), the first with reporting open to all acute trusts.",
       "resourceName": "flu-season-peaks",
       "specType": "plot",
       "spec": {
