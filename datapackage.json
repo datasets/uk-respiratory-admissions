@@ -175,8 +175,8 @@
         "height": 340,
         "marginLeft": 40,
         "x": {
-          "label": "Season starting in",
-          "tickFormat": "d"
+          "label": "Season",
+          "tickRotate": -90
         },
         "y": {
           "grid": true,
@@ -189,12 +189,13 @@
         "marks": [
           {
             "type": "barY",
-            "x": "season_start",
+            "x": "season",
             "y": "peak_admission_rate_per_100k",
             "fill": "#111827",
             "tip": true
           }
-        ]
+        ],
+        "marginBottom": 60
       }
     }
   ]
