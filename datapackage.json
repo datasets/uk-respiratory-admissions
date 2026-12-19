@@ -169,34 +169,64 @@
       "name": "flu-peaks",
       "title": "England's flu admission rate this winter is the second highest in the series so far",
       "description": "Peak weekly hospital admission rate for flu in each season, per 100,000 catchment population, England, 2015-16 to date. The last bar is the season so far (provisional), the first with reporting open to all acute trusts.",
-      "resourceName": "flu-season-peaks",
-      "specType": "plot",
+      "specType": "vega-lite",
       "spec": {
+        "width": "container",
         "height": 340,
-        "marginLeft": 40,
-        "x": {
-          "label": "Season",
-          "tickRotate": -90
-        },
-        "y": {
-          "grid": true,
-          "domain": [
-            0,
-            20
-          ],
-          "label": "Peak weekly admissions per 100,000"
-        },
-        "marks": [
+        "transform": [
           {
-            "type": "barY",
-            "x": "season",
-            "y": "peak_admission_rate_per_100k",
-            "fill": "#111827",
-            "tip": true
+            "calculate": "toNumber(datum.peak_admission_rate_per_100k)",
+            "as": "rate"
           }
         ],
-        "marginBottom": 60
-      }
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "season",
+            "type": "ordinal",
+            "sort": null,
+            "axis": {
+              "title": "Season",
+              "labelAngle": -90,
+              "labelFontSize": 11,
+              "labelExpr": "slice(datum.label, 2)"
+            }
+          },
+          "y": {
+            "field": "rate",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                0,
+                20
+              ]
+            },
+            "axis": {
+              "title": "Peak weekly admissions per 100,000"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "season",
+              "title": "Season"
+            },
+            {
+              "field": "rate",
+              "title": "Peak admissions per 100,000"
+            },
+            {
+              "field": "complete",
+              "title": "Season complete"
+            }
+          ]
+        }
+      },
+      "resources": [
+        "flu-season-peaks"
+      ]
     }
   ]
 }
